@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroTech Market | السوق الإلكتروني الذكي</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f4f7fb;
+    color: #17243a;
+    line-height: 1.8;
+}
+
+header {
+    background: #10243e;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #43d9bd;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cart {
+    background: #43d9bd;
+    color: #10243e;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10243e, #174b67);
+    color: white;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d8e7f0;
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #43d9bd;
+    color: #10243e;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 27px;
+    color: #10243e;
+}
+
+.section-title p {
+    color: #718096;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #10243e0d;
+    border: 1px solid #e8edf3;
+}
+
+.card .symbol {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    color: #10243e;
+}
+
+.card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.product {
+    text-align: center;
+}
+
+.product .symbol {
+    font-size: 48px;
+}
+
+.price {
+    color: #119b82;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.product button {
+    background: #10243e;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.assistant-section {
+    background: #eaf5f5;
+}
+
+.assistant {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #10243e10;
+}
+
+.assistant textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid #ccd7e2;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    margin: 15px 0;
+}
+
+#result {
+    white-space: pre-wrap;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #f4f7fb;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    background: #10243e;
+    color: #d8e7f0;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.note {
+    text-align: center;
+    color: #718096;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+<div id="notification" style="display:none; position:fixed; top:20px; right:20px; background:#16a085; color:white; padding:15px 25px; border-radius:10px; z-index:9999;">
+    تمت إضافة المنتج إلى السلة بنجاح ✓
+</div>
+<header>
+    <div class="logo">⚡ ElectroTech Market</div>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#products">المنتجات</a>
+        <a href="#assistant">المساعد الذكي</a>
+        <a href="#about">من نحن</a>
+    </nav>
+
+ <div class="cart" onclick="openCart()">🛒 السلة : <span id="cartCount">0</span></div>
+<section class="hero" id="home"><h1>كل ما تحتاجه لمشروعك الإلكتروني في مكان واحد</h1>
+    <p>
+        اكتشف المكونات الإلكترونية، وجهّز مشاريعك بسهولة،
+        واستفد من المساعد الذكي لاختيار القطع المناسبة لفكرتك.
+    </p>
+    <a href="#products" class="main-button">تصفح المنتجات</a>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-title">
+        <h2>أقسام المتجر</h2>
+        <p>اكتشف خدماتنا ومكوناتنا الإلكترونية</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="symbol">🔌</div>
+            <h3>المكونات الإلكترونية</h3>
+            <p>مكونات متنوعة لتنفيذ المشاريع الإلكترونية.</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🧰</div>
+            <h3>حزم المشاريع</h3>
+            <p>مجموعات جاهزة تحتوي على القطع اللازمة للمشروع.</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🛠️</div>
+            <h3>التجهيز الفني</h3>
+            <p>خدمات تجهيز وتجميع مكونات المشاريع الإلكترونية.</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🤖</div>
+            <h3>المساعد الذكي</h3>
+            <p>مساعدة ذكية في اختيار المكونات المناسبة لمشروعك.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <div class="section-title">
+        <h2>المنتجات المميزة</h2>
+        <p>مجموعة من أشهر المكونات الإلكترونية</p>
+    </div>
+
+    <div class="cards">
+        <div class="card product">
+            <div class="symbol">🔵</div>
+            <h3>Arduino Uno</h3>
+            <p>لوحة تحكم للمشاريع الإلكترونية.</p>
+            <div class="price">65 ريال</div>
+            <button onclick="addToCart('Arduino Uno', 65)">أضف إلى السلة</button>
+        </div>
+
+        <div class="card product">
+            <div class="symbol">📡</div>
+            <h3>ESP32</h3>
+            <p>لوحة تطوير تدعم Wi-Fi و Bluetooth.</p>
+            <div class="price">45 ريال</div>
+            <button onclick="addToCart('ESP32', 45)">أضف إلى السلة</button>
+        </div>
+
+        <div class="card product">
+            <div class="symbol">💧</div>
+            <h3>حساس رطوبة التربة</h3>
+            <p>لقياس مستوى رطوبة التربة.</p>
+            <div class="price">15 ريال</div>
+            <button onclick="addToCart('حساس رطوبة التربة', 15)">أضف إلى السلة</button>
+        </div>
+
+        <div class="card product">
+            <div class="symbol">💡</div>
+            <h3>حزمة LED</h3>
+            <p>مصابيح إلكترونية لمختلف التطبيقات.</p>
+            <div class="price">10 ريال</div>
+            <button onclick="addToCart('حزمة LED', 10)">أضف إلى السلة</button>
+        </div>
+    </div>
+
+    <p class="note">الأسعار المعروضة تجريبية لأغراض عرض المشروع.</p>
+</section>
+
+<section class="section assistant-section" id="assistant">
+    <div class="section-title">
+        <h2>🤖 المساعد الذكي للمشاريع</h2>
+        <p>اكتب فكرة مشروعك وسيقترح عليك المكونات الإلكترونية المناسبة.</p>
+    </div>
+
+    <div class="assistant">
+        <label for="projectIdea">ما فكرة مشروعك الإلكتروني؟</label>
+
+        <textarea
+            id="projectIdea"
+            placeholder="مثال: أريد تصميم نظام ري ذكي للنباتات..."
+        ></textarea>
+
+        <button class="main-button" id="sendButton" onclick="showMessage()">
+            تحليل فكرة المشروع
+        </button>
+
+        <div id="result" aria-live="polite">
+            ستظهر هنا اقتراحات المساعد الذكي.
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="section-title">
+        <h2>من نحن؟</h2>
+        <p>
+            ElectroTech Market منصة إلكترونية تهدف إلى تسهيل الوصول
+            إلى المكونات الإلكترونية والخدمات التقنية، ومساعدة الطلاب
+            والهواة على تنفيذ مشاريعهم بطريقة أسهل وأكثر تنظيمًا.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 ElectroTech Market - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+let cartCount = 0;
+let cartItems = [];
+function addToCart(name, price) {
+    const existingItem = cartItems.find(item => item.name === name);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cartItems.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+    document.getElementById("cartCount").textContent = cartCount;
+
+    const notification = document.getElementById("notification");
+    notification.textContent = "✓ تمت إضافة " + name + " إلى السلة بنجاح";
+    notification.style.display = "block";
+
+    setTimeout(() => {
+        notification.style.display = "none";
+    }, 2500);
+}
+async function showMessage() {
+    const idea = document.getElementById("projectIdea").value.trim();
+    const result = document.getElementById("result");
+    const sendButton = document.getElementById("sendButton");
+
+    if (!idea) {
+        result.textContent = "فضلاً، اكتب فكرة مشروعك أولاً.";
+        return;
+    }
+
+    result.textContent = "جارٍ تحليل فكرتك، انتظر قليلاً...";
+    sendButton.disabled = true;
+    sendButton.textContent = "جارٍ التحليل...";
+
+    try {
+        const response = await fetch("/api/suggest", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ idea: idea })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "حدث خطأ أثناء التحليل");
+        }
+
+        result.textContent = data.answer;
+
+    } catch (error) {
+        console.error(error);
+        result.textContent =
+            "تعذر الاتصال بالمساعد الذكي. تأكد من تشغيل السيرفر وحاول مرة أخرى.";
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "تحليل فكرة المشروع";
+    }
+}
+
+</script>
+
+</body>
+</html>
